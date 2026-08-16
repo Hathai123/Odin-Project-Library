@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url("./fonts/Roboto-VariableFont_wdth\,wght.ttf");
+}
+
+@font-face {
+    font-family: Limelight;
+    src: url("./fonts/Limelight-Regular.ttf");
+}
+
+:root {
+    --main-color-1: #a4acae;
+    --main-color-2: #e9e8e4;
+    --main-color-3: #ffffff;
+    --main-color-4: #3f4243;
+}
+
+body {
+    background-color: var(--main-color-2);
+    font-family: Roboto, sans-serif;
+}
+
+.header,
+.content {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* header */
+
+.headerBg {
+    background-color: var(--main-color-1);
+    position: sticky;
+    top: 0px;
+    margin-bottom: 15px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    padding: 15px;
+    min-height: 50px;
+}
+
+.header .logo {
+    font-family: Limelight;
+    font-size: 36px;
+}
+
+.header button {
+    background-color: var(--main-color-4);
+    color: white;
+    font-size: 18px;
+
+    display: flex;
+    align-items: inherit;
+    justify-content: center;
+    gap: 10px;
+
+    width: 150px;
+
+    padding: 10px;
+    border-radius: 3px;
+    border: var(--main-color-4) solid 2px;
+    margin-left: auto;
+
+}
+
+.header img {
+    height: 1.5rem;
+    filter: invert(1);
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* content */
+.content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(300px, 300px, 500px), 1fr));
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.content-card {
+    position: relative;
+    background-color: var(--main-color-3);
+    padding: 15px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+}
+
+.card-pic {
+    width: 150px;
+    height: 200px;
+    background-color: var(--main-color-2);
+}
+
+.card-text {
+    width: max(300px,65%);
+    display: grid;
+    grid-template-columns: 130px 1fr;
+
+    align-self: flex-end;
+}
+
+.content-card .deleteBtn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    grid-column: 1/3;
+    background: none;
+    border: none;
+    opacity: 0.3;
+
+    justify-self: end;
+}
+
+.deleteBtn img {
+    height: 40px;
+}
+
+.content-card .isReadBtn {
+    text-align: center;
+    margin-top: 20px;
+    background-color: var(--main-color-2);
+    border: var(--main-color-2) solid;
+
+    width: 100px;
+    padding: 5px;
+    grid-column: 2;
+    justify-self: end;
+    font-weight: 600;
+    color: rgb(0, 0, 0, 0.5);
+
+}

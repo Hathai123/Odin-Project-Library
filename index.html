@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,38 @@
     <script src="library.js" defer></script>
     <title>Library</title>
 </head>
+
 <body>
-    
+    <div class="headerBg">
+        <div class="header">
+            <div class="logo">
+                My Own Library
+            </div>
+            <button>
+                <img src="./icons/plus-circle-outline.svg">
+                Add book
+            </button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="content-card">
+            <div class="card-pic">
+                <img alt="book's picture">
+            </div>
+            <button class="deleteBtn"><img src="./icons/delete-circle-outline.svg"></button>
+            <div class="card-text">
+                <p>author:</p>
+                <p>Name Surname</p>
+                <p>title:</p>
+                <p>Book's Title</p>
+                <p>number of pages:</p>
+                <p>1000</p>
+                <button class="isReadBtn">Unread</button>
+            </div>
+        </div>
+
+    </div>
 </body>
+
 </html>
