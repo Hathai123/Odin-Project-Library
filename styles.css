@@ -108,10 +108,9 @@ button {
 
 }
 
-.card-pic {
-    width: 150px;
+.content-card img{
     height: 200px;
-    background-color: var(--main-color-2);
+
 }
 
 .card-text {
