@@ -83,6 +83,62 @@ button {
     cursor: pointer;
 }
 
+.center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 5px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* add book form */
+.form-addbook {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.form-addbook .form-image {
+    width: 150px;
+    height: 200px;
+    color: white;
+    background-color: var(--main-color-1);
+}
+
+.form-image img {
+    height: 1.5rem;
+    filter: invert(1);
+}
+
+.form-addbook .form-text {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 130px 1fr;
+}
+
+.form-text button[type="submit"] {
+    font-size: 15px;
+    padding: 5px;
+}
+
+
+#dialog-addbook {
+    top: 150px;
+    left: 50%;
+    transform: translate(-50%);
+    border: var(--main-color-1) solid;
+    background-color: var(--main-color-3);
+    padding: 30px;
+}
+
+
+
 
 /* content */
 .content {
@@ -108,13 +164,13 @@ button {
 
 }
 
-.content-card img{
+.content-card img {
     height: 200px;
 
 }
 
 .card-text {
-    width: max(300px,65%);
+    width: max(300px, 65%);
     display: grid;
     grid-template-columns: 130px 1fr;
 

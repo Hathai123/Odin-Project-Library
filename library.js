@@ -8,6 +8,7 @@ let Book = {
 
 const contentDiv = document.querySelector(".content");
 
+// create bookcard on webpage
 function addBookToLibrary(bookObj) {
     const contentCard = document.createElement("div");
     contentCard.setAttribute("class", "content-card");
@@ -37,7 +38,7 @@ function addBookToLibrary(bookObj) {
     author.textContent = bookObj.author;
 
     const pagesLabel = document.createElement("p");
-    pagesLabel.textContent = "number of pages:";
+    pagesLabel.textContent = "Number of pages:";
     const pages = document.createElement("p");
     pages.textContent = bookObj.pages;
 
@@ -59,7 +60,4 @@ function addBookToLibrary(bookObj) {
 
 }
 
-addBookToLibrary(Book);
-addBookToLibrary(Book);
-addBookToLibrary(Book);
-addBookToLibrary(Book);
+// addBookToLibrary(Book);
