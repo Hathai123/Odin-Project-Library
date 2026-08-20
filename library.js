@@ -15,8 +15,11 @@ function addBookToLibrary(bookObj) {
 
     contentDiv.appendChild(contentCard);
 
+    const cardImg = document.createElement("div");
+    cardImg.setAttribute("class","book-image center");
     const bookImg = document.createElement("img");
     bookImg.setAttribute("src", bookObj.image);
+    cardImg.appendChild(bookImg);
 
     const deleteBtn = document.createElement("button");
     deleteBtn.setAttribute("class", "deleteBtn");
@@ -46,7 +49,7 @@ function addBookToLibrary(bookObj) {
     isReadBtn.setAttribute("class", "isReadBtn");
     isReadBtn.textContent = bookObj.status;
 
-    contentCard.appendChild(bookImg);
+    contentCard.appendChild(cardImg);
     contentCard.appendChild(deleteBtn);
     contentCard.appendChild(cardText);
 
@@ -60,4 +63,4 @@ function addBookToLibrary(bookObj) {
 
 }
 
-// addBookToLibrary(Book);
+addBookToLibrary(Book);
