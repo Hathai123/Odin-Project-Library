@@ -177,15 +177,21 @@ button {
 
 }
 
-.content-card img {
+.content-card .book-image {
     height: 200px;
+    width: 150px;
+    background-color: var(--main-color-1);
 
+}
+
+.content-card img {
+    height: 100%;
 }
 
 .card-text {
     width: max(300px, 65%);
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 140px 1fr;
 
     align-self: flex-end;
 }

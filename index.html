@@ -25,42 +25,42 @@
     </div>
     <dialog id="dialog-addbook">
         <button command="close" commandfor="dialog-addbook" class="dialog-close">X</button>
-            <form class="form-addbook">
-                <label class="form-image" for="book_image">
-                    <div class="center">
-                        <img src="./icons/plus-circle-outline.svg">
-                        <p>Add book</p>
-                    </div>
-                    <input type="file" accept="image/*" id="book_image" name="book_image" class="hidden">
-                </label>
-
-                <div class="form-text">
-                    <label for="book_title">Book's Title:</label>
-                    <input type="text" id="book_title" name="book_title" required>
-
-                    <label for="book_author">Author:</label>
-                    <input type="text" id="book_author" name="book_author">
-
-                    <label for="book_pages">Number of pages:</label>
-                    <input type="number" id="book_pages" name="book_pages">
-
-                    <label for="book_pages">Read it yet?</label>
-                    <div>
-                        <input type="radio" id="readed" name="book_status" checked>
-                        <label for="readed">Already read.</label>
-                        <br>
-                        <input type="radio" id="unread" name="book_status">
-                        <label for="unread">Not read yet.</label>
-                    </div>
-                    <div></div>
-                    <button type="submit">submit</button>
+        <form class="form-addbook">
+            <label class="form-image" for="book_image">
+                <div class="center">
+                    <img src="./icons/plus-circle-outline.svg">
+                    <p>Add book</p>
                 </div>
-            </form>
+                <input type="file" accept="image/*" id="book_image" name="book_image" class="hidden">
+            </label>
+
+            <div class="form-text">
+                <label for="book_title">Book's Title:</label>
+                <input type="text" id="book_title" name="book_title" required>
+
+                <label for="book_author">Author:</label>
+                <input type="text" id="book_author" name="book_author">
+
+                <label for="book_pages">Number of pages:</label>
+                <input type="number" id="book_pages" name="book_pages">
+
+                <label for="book_pages">Read it yet?</label>
+                <div>
+                    <input type="radio" id="readed" name="book_status" checked>
+                    <label for="readed">Already read.</label>
+                    <br>
+                    <input type="radio" id="unread" name="book_status">
+                    <label for="unread">Not read yet.</label>
+                </div>
+                <div></div>
+                <button type="submit">submit</button>
+            </div>
+        </form>
     </dialog>
 
     <div class="content">
         <div class="content-card">
-            <img src="./images/book1.jpg" alt="book's picture">
+            <div class="book-image center"><img src="./images/book1.jpg" alt="book's picture"></div>
             <button class="deleteBtn"><img src="./icons/delete-circle-outline.svg"></button>
             <div class="card-text">
                 <p>Book's Title:</p>
@@ -73,7 +73,24 @@
             </div>
         </div>
 
+        <div class="content-card">
+            <div class="book-image center">No Image</div>
+            <button class="deleteBtn"><img src="./icons/delete-circle-outline.svg"></button>
+            <div class="card-text">
+                <p>Book's Title:</p>
+                <p>Title</p>
+                <p>Author:</p>
+                <p>-</p>
+                <p>Number of pages:</p>
+                <p>-</p>
+                <button class="isReadBtn">Unread</button>
+            </div>
+        </div>
     </div>
+
+
+
+
 
 </body>
 
