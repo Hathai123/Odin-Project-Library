@@ -97,6 +97,27 @@ button {
 }
 
 /* add book form */
+#dialog-addbook {
+    top: 150px;
+    left: 50%;
+    transform: translate(-50%);
+    border: var(--main-color-1) solid;
+    background-color: var(--main-color-3);
+    padding: 40px 30px 30px;
+
+    position: relative;
+}
+
+.dialog-close{
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 20px;
+    border: none;
+    background:none;
+    opacity: 0.8;
+}
+
 .form-addbook {
     display: flex;
     gap: 15px;
@@ -128,14 +149,6 @@ button {
 }
 
 
-#dialog-addbook {
-    top: 150px;
-    left: 50%;
-    transform: translate(-50%);
-    border: var(--main-color-1) solid;
-    background-color: var(--main-color-3);
-    padding: 30px;
-}
 
 
 
