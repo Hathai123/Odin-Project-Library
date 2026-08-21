@@ -128,13 +128,11 @@ button {
 #form-addbook .form-image {
     width: 150px;
     height: 200px;
-    color: white;
-    background-color: var(--main-color-1);
+    background-color: var(--main-color-2);
 }
 
 .form-image .preview_icon {
     height: 1.5rem;
-    filter: invert(1);
 }
 
 #form-addbook .form-text {
@@ -180,12 +178,14 @@ button {
 .content-card .book-image {
     height: 200px;
     width: 150px;
-    background-color: var(--main-color-1);
+    background-color: var(--main-color-2);
 
 }
 
 .content-card img {
     height: 100%;
+    width: 100%;
+    object-fit: contain;
 }
 
 .card-text {
