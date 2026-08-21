@@ -15,6 +15,7 @@
             <div class="logo">
                 My Own Library
             </div>
+            <!-- open form's dialog button -->
             <button command="show-modal" commandfor="dialog-addbook">
                 <img src="./icons/plus-circle-outline.svg">
                 Add book
@@ -25,7 +26,7 @@
     </div>
     <dialog id="dialog-addbook">
         <button command="close" commandfor="dialog-addbook" class="dialog-close">X</button>
-        <form class="form-addbook">
+        <form id="form-addbook">
             <label class="form-image" for="book_image">
                 <div class="center">
                     <img src="./icons/plus-circle-outline.svg">
@@ -46,10 +47,10 @@
 
                 <label for="book_pages">Read it yet?</label>
                 <div>
-                    <input type="radio" id="readed" name="book_status" checked>
+                    <input type="radio" id="readed" name="book_status" value="Readed" checked>
                     <label for="readed">Already read.</label>
                     <br>
-                    <input type="radio" id="unread" name="book_status">
+                    <input type="radio" id="unread" name="book_status" value="Unread">
                     <label for="unread">Not read yet.</label>
                 </div>
                 <div></div>

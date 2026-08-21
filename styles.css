@@ -118,14 +118,14 @@ button {
     opacity: 0.8;
 }
 
-.form-addbook {
+#form-addbook {
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
     justify-content: center;
 }
 
-.form-addbook .form-image {
+#form-addbook .form-image {
     width: 150px;
     height: 200px;
     color: white;
@@ -137,7 +137,7 @@ button {
     filter: invert(1);
 }
 
-.form-addbook .form-text {
+#form-addbook .form-text {
     display: grid;
     gap: 10px;
     grid-template-columns: 130px 1fr;
