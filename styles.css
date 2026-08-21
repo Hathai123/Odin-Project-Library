@@ -132,7 +132,7 @@ button {
     background-color: var(--main-color-1);
 }
 
-.form-image img {
+.form-image .preview_icon {
     height: 1.5rem;
     filter: invert(1);
 }

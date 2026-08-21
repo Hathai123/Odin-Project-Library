@@ -83,9 +83,7 @@ const dialogForm = document.getElementById("dialog-addbook");
 // form
 const formAddBook = document.getElementById("form-addbook");
 
-
-
-
+// submit form to create new book's card
 formAddBook.addEventListener('submit', (event) => {
     // not refresh page after click
     event.preventDefault();
@@ -94,13 +92,13 @@ formAddBook.addEventListener('submit', (event) => {
     const book_title = document.getElementById("book_title").value;
     const book_author = document.getElementById("book_author").value;
     const book_pages = document.getElementById("book_pages").value;
-    
-    // const book_image = document.getElementById("book_image").value;
+
+    const book_image = document.getElementById("book_image").value;
 
     const book_status = document.querySelector('input[name="book_status"]:checked').value;
 
-    const newBook = new Book(book_title, book_author, book_pages, "", book_status);
-    console.log(book_status.value);
+    const newBook = new Book(book_title, book_author, book_pages, book_image, book_status);
+
     addBookToLibrary(newBook);
 
     // reset form
@@ -108,3 +106,38 @@ formAddBook.addEventListener('submit', (event) => {
     dialogForm.close();
 }
 )
+
+// while select image show image in form's image
+const book_image = document.getElementById("book_image");
+const book_preview = document.getElementById("book_preview");
+
+book_image.addEventListener("change", updateImageDisplay);
+
+function updateImageDisplay() {
+    while (book_preview.firstChild) {
+        book_preview.removeChild(book_preview.firstChild);
+    }
+
+    const curFiles = book_image.files;
+    if (curFiles.length === 0) {
+        const icon = document.createElement("img");
+        icon.src = "./icons/plus-circle-outline.svg"
+        icon.setAttribute("class", "preview_icon");
+        const para = document.createElement("p");
+        para.textContent = "Add book";
+        book_preview.appendChild(icon);
+        book_preview.appendChild(para);
+    } else {
+
+        for (const file of curFiles) {
+
+            const image = document.createElement("img");
+            image.src = URL.createObjectURL(file);
+            image.alt = image.title = file.name;
+            image.setAttribute("style", "width:100%; height:100%; object-fit:contain;")
+            book_preview.appendChild(image);
+
+
+        }
+    }
+}
