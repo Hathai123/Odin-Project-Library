@@ -2,7 +2,7 @@ let exampleBook = {
     title: `title`,
     author: `Name Surname`,
     pages: 1000,
-    image: `./images/book1.jpg`,
+    image: ``,
     status: 'Unread'
 };
 
@@ -55,12 +55,19 @@ function addBookToLibrary(bookObj) {
     const authorLabel = document.createElement("p");
     authorLabel.textContent = "Author:";
     const author = document.createElement("p");
-    author.textContent = bookObj.author;
+    if (bookObj.author)
+        author.textContent = bookObj.author;
+    else
+        author.textContent = "-";
 
     const pagesLabel = document.createElement("p");
     pagesLabel.textContent = "Number of pages:";
     const pages = document.createElement("p");
-    pages.textContent = bookObj.pages;
+
+    if (bookObj.pages)
+        pages.textContent = bookObj.pages;
+    else
+        pages.textContent = "-";
 
     const isReadBtn = document.createElement("button");
     isReadBtn.setAttribute("class", "isReadBtn");
@@ -121,6 +128,7 @@ formAddBook.addEventListener('submit', (event) => {
 const book_image = document.getElementById("book_image");
 const book_preview = document.getElementById("book_preview");
 
+// execute function when input change value
 book_image.addEventListener("change", updateImageDisplay);
 
 function updateImageDisplay() {
