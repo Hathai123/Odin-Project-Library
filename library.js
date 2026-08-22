@@ -1,4 +1,8 @@
+
+const myLibrary = [];
+
 let exampleBook = {
+    id: 'id3',
     title: `title`,
     author: `Name Surname`,
     pages: 1000,
@@ -6,10 +10,11 @@ let exampleBook = {
     status: 'Unread'
 };
 
-function Book(title, author, pages, image, status) {
+function Book(id, title, author, pages, image, status) {
     if (!new.target) {
         throw Error("You must use the 'new' operator to call the constructor");
     }
+    this.id = id;
     this.title = title;
     this.author = author;
     this.pages = pages;
@@ -24,6 +29,7 @@ const contentDiv = document.querySelector(".content");
 function addBookToLibrary(bookObj) {
     const contentCard = document.createElement("div");
     contentCard.setAttribute("class", "content-card");
+    contentCard.setAttribute("id", bookObj.id);
 
     contentDiv.appendChild(contentCard);
 
@@ -37,12 +43,14 @@ function addBookToLibrary(bookObj) {
         cardImg.textContent = "No Image";
     }
 
-
+    // create click button
     const deleteBtn = document.createElement("button");
     deleteBtn.setAttribute("class", "deleteBtn");
     const deleteImg = document.createElement("img");
     deleteImg.setAttribute("src", "./icons/delete-circle-outline.svg");
     deleteBtn.appendChild(deleteImg);
+    // when click delete parent card
+    deleteBtn.addEventListener("click", () => { deleteCard(bookObj.id) })
 
     const cardText = document.createElement("div");
     cardText.setAttribute("class", "card-text");
@@ -89,12 +97,9 @@ function addBookToLibrary(bookObj) {
 
 addBookToLibrary(exampleBook);
 
-// form's dialog
-const dialogForm = document.getElementById("dialog-addbook");
 
 // form
 const formAddBook = document.getElementById("form-addbook");
-
 // submit form to create new book's card
 formAddBook.addEventListener('submit', (event) => {
     // not refresh page after click
@@ -113,12 +118,20 @@ formAddBook.addEventListener('submit', (event) => {
 
     const book_status = document.querySelector('input[name="book_status"]:checked').value;
 
-    const newBook = new Book(book_title, book_author, book_pages, image_src, book_status);
+    // create book-id
+    const book_id = crypto.randomUUID();
 
+    const newBook = new Book(book_id, book_title, book_author, book_pages, image_src, book_status);
+
+    // create book's card
     addBookToLibrary(newBook);
+    // add new Book in Library
+    myLibrary.push(newBook);
 
     // reset form
     event.target.reset();
+    // close form's dialog
+    const dialogForm = document.getElementById("dialog-addbook");
     dialogForm.close();
     updateImageDisplay();
 }
@@ -156,4 +169,20 @@ function updateImageDisplay() {
             book_preview.appendChild(image);
         }
     }
+}
+
+// function delete card for del button on book's card
+function deleteCard(id) {
+    const bookCard = document.getElementById(id);
+    bookCard.parentNode.removeChild(bookCard);
+    // remove book from myLibrary
+    removeObjectWithId(myLibrary, id);
+}
+
+// function remove object in array
+function removeObjectWithId(arr, id) {
+    // find index of object with specific id
+    const objWithIdIndex = arr.findIndex((obj) => obj.id === id);
+    // splice from that index 1 element
+    arr.splice(objWithIdIndex, 1);
 }
