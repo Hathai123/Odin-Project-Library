@@ -1,14 +1,12 @@
 
-const myLibrary = [];
+const myLibrary = [
+    { id: 'id1', title: `title`, author: `Name Surname`, pages: 1000, image: ``, status: 'Unread' },
+    { id: 'id2', title: `Charlotte's Web`, author: `E.B.White`, pages: 192, image: `./images/book1.jpg`, status: 'Readed' }
+];
 
-let exampleBook = {
-    id: 'id3',
-    title: `title`,
-    author: `Name Surname`,
-    pages: 1000,
-    image: ``,
-    status: 'Unread'
-};
+for (let book of myLibrary) {
+    addBookToLibrary(book);
+}
 
 function Book(id, title, author, pages, image, status) {
     if (!new.target) {
@@ -20,13 +18,12 @@ function Book(id, title, author, pages, image, status) {
     this.pages = pages;
     this.image = image;
     this.status = status;
-
 }
 
-const contentDiv = document.querySelector(".content");
 
 // create bookcard on webpage
 function addBookToLibrary(bookObj) {
+    const contentDiv = document.querySelector(".content");
     const contentCard = document.createElement("div");
     contentCard.setAttribute("class", "content-card");
     contentCard.setAttribute("id", bookObj.id);
@@ -95,9 +92,6 @@ function addBookToLibrary(bookObj) {
 
 }
 
-addBookToLibrary(exampleBook);
-
-
 // form
 const formAddBook = document.getElementById("form-addbook");
 // submit form to create new book's card
@@ -134,6 +128,7 @@ formAddBook.addEventListener('submit', (event) => {
     const dialogForm = document.getElementById("dialog-addbook");
     dialogForm.close();
     updateImageDisplay();
+
 }
 )
 
@@ -177,6 +172,7 @@ function deleteCard(id) {
     bookCard.parentNode.removeChild(bookCard);
     // remove book from myLibrary
     removeObjectWithId(myLibrary, id);
+
 }
 
 // function remove object in array
