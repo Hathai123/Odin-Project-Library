@@ -92,43 +92,46 @@ function addBookToLibrary(bookObj) {
 
 }
 
-// form
-const formAddBook = document.getElementById("form-addbook");
+// object that reference modal-dialog addbook + form
+const modalAddbook = {
+    dialogForm: document.getElementById("dialog-addbook"),
+    formAddBook: document.getElementById("form-addbook"),
+    book_title: document.getElementById("book_title"),
+    book_author: document.getElementById("book_author"),
+    book_pages: document.getElementById("book_pages"),
+    book_image: document.getElementById("book_image"),
+    getBook_status() { return document.querySelector('input[name="book_status"]:checked').value },
+    // reset form
+    resetForm() { this.formAddBook.reset(); updateImageDisplay(); },
+    closeModal() { this.dialogForm.close(); }
+
+}
+
 // submit form to create new book's card
-formAddBook.addEventListener('submit', (event) => {
+modalAddbook.formAddBook.addEventListener('submit', (event) => {
     // not refresh page after click
     event.preventDefault();
 
-    // form's input elements
-    const book_title = document.getElementById("book_title").value;
-    const book_author = document.getElementById("book_author").value;
-    const book_pages = document.getElementById("book_pages").value;
-
-    const book_image = document.getElementById("book_image").files[0];
+    // set image src form input
     let image_src = "";
+    const book_image = modalAddbook.book_image.files[0];
     if (book_image) {
+        // create tempolary url
         image_src = URL.createObjectURL(book_image);
     }
-
-    const book_status = document.querySelector('input[name="book_status"]:checked').value;
-
+    
     // create book-id
     const book_id = crypto.randomUUID();
 
-    const newBook = new Book(book_id, book_title, book_author, book_pages, image_src, book_status);
+    const newBook = new Book(book_id, modalAddbook.book_title.value, modalAddbook.book_author.value, modalAddbook.book_pages.value, image_src, modalAddbook.getBook_status());
 
     // create book's card
     addBookToLibrary(newBook);
     // add new Book in Library
     myLibrary.push(newBook);
 
-    // reset form
-    event.target.reset();
-    // close form's dialog
-    const dialogForm = document.getElementById("dialog-addbook");
-    dialogForm.close();
-    updateImageDisplay();
-
+    modalAddbook.resetForm();
+    modalAddbook.closeModal();
 }
 )
 
