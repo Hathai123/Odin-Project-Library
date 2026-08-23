@@ -216,14 +216,22 @@ button {
 .content-card .isReadBtn {
     text-align: center;
     margin-top: 20px;
-    background-color: var(--main-color-2);
-    border: var(--main-color-2) solid;
-
     width: 100px;
     padding: 5px;
     grid-column: 2;
     justify-self: end;
-    font-weight: 600;
+
+}
+
+.content-card .unread {
+    background-color: var(--main-color-2);
+    border: var(--main-color-2) solid;
     color: rgb(0, 0, 0, 0.5);
 
+}
+
+.content-card .read {
+    background-color: greenyellow;
+    border: greenyellow solid;
+    color: black;
 }

@@ -1,11 +1,11 @@
 
 const myLibrary = [
     { id: 'id1', title: `title`, author: `Name Surname`, pages: 1000, image: ``, status: 'Unread' },
-    { id: 'id2', title: `Charlotte's Web`, author: `E.B.White`, pages: 192, image: `./images/book1.jpg`, status: 'Readed' }
+    { id: 'id2', title: `Charlotte's Web`, author: `E.B.White`, pages: 192, image: `./images/book1.jpg`, status: 'Read' }
 ];
 
 for (let book of myLibrary) {
-    addBookToLibrary(book);
+    createBookCard(book);
 }
 
 function Book(id, title, author, pages, image, status) {
@@ -22,7 +22,7 @@ function Book(id, title, author, pages, image, status) {
 
 
 // create bookcard on webpage
-function addBookToLibrary(bookObj) {
+function createBookCard(bookObj) {
     const contentDiv = document.querySelector(".content");
     const contentCard = document.createElement("div");
     contentCard.setAttribute("class", "content-card");
@@ -40,7 +40,7 @@ function addBookToLibrary(bookObj) {
         cardImg.textContent = "No Image";
     }
 
-    // create click button
+    // create delete button
     const deleteBtn = document.createElement("button");
     deleteBtn.setAttribute("class", "deleteBtn");
     const deleteImg = document.createElement("img");
@@ -74,9 +74,16 @@ function addBookToLibrary(bookObj) {
     else
         pages.textContent = "-";
 
+    // set read status
     const isReadBtn = document.createElement("button");
-    isReadBtn.setAttribute("class", "isReadBtn");
+    if (bookObj.status === "Read") {
+        isReadBtn.setAttribute("class", "isReadBtn read");
+    } else {
+        isReadBtn.setAttribute("class", "isReadBtn unread");
+    }
     isReadBtn.textContent = bookObj.status;
+    // when isReadBtn clicked change read status
+    isReadBtn.addEventListener("click", () => { changeReadStatus(bookObj.id) })
 
     contentCard.appendChild(cardImg);
     contentCard.appendChild(deleteBtn);
@@ -119,14 +126,14 @@ modalAddbook.formAddBook.addEventListener('submit', (event) => {
         // create tempolary url
         image_src = URL.createObjectURL(book_image);
     }
-    
+
     // create book-id
     const book_id = crypto.randomUUID();
 
     const newBook = new Book(book_id, modalAddbook.book_title.value, modalAddbook.book_author.value, modalAddbook.book_pages.value, image_src, modalAddbook.getBook_status());
 
     // create book's card
-    addBookToLibrary(newBook);
+    createBookCard(newBook);
     // add new Book in Library
     myLibrary.push(newBook);
 
@@ -184,4 +191,30 @@ function removeObjectWithId(arr, id) {
     const objWithIdIndex = arr.findIndex((obj) => obj.id === id);
     // splice from that index 1 element
     arr.splice(objWithIdIndex, 1);
+}
+
+//  function change read status display
+function changeReadStatus(id) {
+    const bookCard = document.getElementById(id);
+    const bookStatus = bookCard.querySelector(".isReadBtn");
+    if (bookStatus.textContent === "Read") {
+        changeObjectWithId(myLibrary, id, "status", "Unread");
+        bookStatus.classList.remove("read");
+        bookStatus.classList.add("unread"); 
+        bookStatus.textContent = "Unread";
+    }
+    else {
+        changeObjectWithId(myLibrary, id, "status", "Read");
+        bookStatus.classList.remove("unread");
+        bookStatus.classList.add("read"); 
+        bookStatus.textContent = "Read";
+    }
+    
+}
+
+function changeObjectWithId(arr, id, key, newValue) {
+    // find index of object with specific id
+    const objWithIdIndex = arr.findIndex((obj) => obj.id === id);
+    arr[objWithIdIndex][key] = newValue;
+    console.log(arr[objWithIdIndex]);
 }
