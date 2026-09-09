@@ -8,16 +8,16 @@ for (let book of myLibrary) {
     createBookCard(book);
 }
 
-function Book(id, title, author, pages, image, status) {
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+
+class Book {
+    constructor(id, title, author, pages, image, status) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.image = image;
+        this.status = status;
     }
-    this.id = id;
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.image = image;
-    this.status = status;
 }
 
 
@@ -200,16 +200,16 @@ function changeReadStatus(id) {
     if (bookStatus.textContent === "Read") {
         changeObjectWithId(myLibrary, id, "status", "Unread");
         bookStatus.classList.remove("read");
-        bookStatus.classList.add("unread"); 
+        bookStatus.classList.add("unread");
         bookStatus.textContent = "Unread";
     }
     else {
         changeObjectWithId(myLibrary, id, "status", "Read");
         bookStatus.classList.remove("unread");
-        bookStatus.classList.add("read"); 
+        bookStatus.classList.add("read");
         bookStatus.textContent = "Read";
     }
-    
+
 }
 
 function changeObjectWithId(arr, id, key, newValue) {
